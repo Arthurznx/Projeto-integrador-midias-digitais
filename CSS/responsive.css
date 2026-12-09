@@ -1,0 +1,308 @@
+/* ==========================================================================
+   RESPONSIVE CSS - Adaptação de layouts para notebooks, tablets e smartphones
+   Finalidade: Reorganizar grades, tipografia, menu mobile e espaçamentos
+   conforme a largura da tela sem comprometer legibilidade ou contraste.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TELAS ATÉ 1120PX (Notebooks compactos e tablets em paisagem)
+   ========================================================================== */
+@media (max-width: 1120px) {
+    .processo__trilha {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .processo__trilha::before {
+        display: none;
+    }
+
+    .rodape__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   2. TELAS ATÉ 960PX (Tablets e menu mobile ativado)
+   ========================================================================== */
+@media (max-width: 960px) {
+    /* Ativa botão do menu mobile e transforma a navegação em gaveta responsiva */
+    .botao-menu-mobile {
+        display: flex;
+    }
+
+    .cabecalho__acoes .botao--cabecalho {
+        display: none;
+    }
+
+    .navegacao {
+        position: fixed;
+        top: var(--altura-cabecalho);
+        left: 0;
+        width: 100%;
+        height: calc(100vh - var(--altura-cabecalho));
+        background-color: var(--cor-preto);
+        padding: 2.5rem 1.5rem;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform var(--transicao-padrao), visibility var(--transicao-padrao);
+        overflow-y: auto;
+        border-top: 1px solid var(--cor-branco-suave);
+    }
+
+    .navegacao--aberta {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .navegacao__lista {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.4rem;
+    }
+
+    .navegacao__link {
+        font-size: 1.35rem;
+    }
+
+    /* Botão CTA inserido dentro do menu mobile para acesso rápido */
+    .navegacao__cta-mobile {
+        display: inline-flex;
+        margin-top: 1rem;
+    }
+
+    /* Reorganiza grades principais de 2 colunas para coluna única */
+    .hero__grid,
+    .sobre__grade-principal,
+    .contato__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .sobre__ilustracao--quem-somos,
+    .sobre__ilustracao--agencia {
+        max-width: 520px;
+        margin-inline: auto;
+    }
+
+    .sobre__triade,
+    .diferenciais__grid,
+    .servicos__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cabecalho-secao--especialidades {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .portfolio-cabecalho {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .portfolio-cabecalho__info {
+        flex: none;
+    }
+
+    .portfolio-identificacao {
+        flex: none;
+        min-width: 0;
+        width: 100%;
+        max-width: 540px;
+    }
+
+    .portfolio__grid,
+    .portfolio__grid--dois {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .portfolio__grid--um {
+        grid-template-columns: minmax(min(100%, 340px), 520px);
+    }
+
+    .portfolio__grid--um[data-grade-responsavel="empresa"],
+    #grade-projetos.portfolio__grid--um {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto,
+    #grade-projetos.portfolio__grid--um .card-projeto {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__midia,
+    #grade-projetos.portfolio__grid--um .card-projeto__midia {
+        height: auto;
+        min-height: 0;
+        border-radius: var(--raio-medio) var(--raio-medio) 0 0;
+    }
+
+    .portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__corpo,
+    #grade-projetos.portfolio__grid--um .card-projeto__corpo {
+        padding: 1.65rem;
+        justify-content: flex-start;
+    }
+
+    .portfolios-equipe-home__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .resultados__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .equipe__grid {
+        gap: 1.5rem;
+    }
+
+    /* Exibe 1 depoimento por slide em tablets e celulares */
+    .carrossel__slide {
+        flex: 0 0 100%;
+    }
+}
+
+/* Exibe o CTA mobile apenas quando o menu mobile está ativo */
+@media (min-width: 961px) {
+    .navegacao__cta-mobile {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   3. TELAS ATÉ 680PX (Smartphones e telas estreitas)
+   ========================================================================== */
+@media (max-width: 680px) {
+    :root {
+        --altura-cabecalho: 74px;
+    }
+
+    .cabecalho__logo {
+        width: 144px;
+        height: 47px;
+    }
+
+    .cabecalho__logo img {
+        top: -49.5px;
+        left: -5px;
+        width: 152px;
+        height: 152px;
+    }
+
+    .container {
+        width: min(100% - 1.75rem, var(--largura-maxima));
+    }
+
+    .sobre__destaques,
+    .sobre__triade,
+    .diferenciais__grid,
+    .servicos__grid,
+    .processo__trilha,
+    .portfolio__grid,
+    .portfolio__grid--um,
+    .portfolio__grid--dois,
+    .portfolios-equipe-home__grid,
+    .resultados__grid,
+    .formulario__duas-colunas,
+    .rodape__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre__ilustracao--quem-somos,
+    .sobre__ilustracao--agencia {
+        max-width: 100%;
+    }
+
+    /* Aumenta área de toque das setas do carrossel nos cards em smartphones */
+    .card-projeto__seta {
+        width: 40px;
+        height: 40px;
+        opacity: 0.95;
+    }
+
+    .card-equipe {
+        flex: 1 1 100%;
+        max-width: 380px;
+    }
+
+    .whatsapp-flutuante {
+        width: 54px;
+        height: 54px;
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .whatsapp-flutuante svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .depoimentos__topo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero__acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero__acoes .botao {
+        width: 100%;
+    }
+
+    .rodape__base {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .portfolio-cabecalho {
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .portfolio-identificacao {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.35rem 1.25rem;
+        gap: 1.1rem;
+    }
+
+    .portfolio-identificacao__moldura {
+        width: 156px;
+        height: 188px;
+    }
+
+    .portfolio-identificacao__dados {
+        align-items: center;
+    }
+
+    .portfolio-identificacao__detalhe {
+        margin-inline: auto;
+    }
+
+    .modal {
+        padding: 0.75rem;
+    }
+
+    .modal-carrossel__seta {
+        width: 38px;
+        height: 38px;
+        font-size: 1.4rem;
+    }
+
+    .modal-projeto-acesso {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+    }
+
+    .modal-projeto-acesso__botao {
+        width: 100%;
+    }
+}

@@ -1,0 +1,1038 @@
+/* ==========================================================================
+   STYLE CSS - Sistema de Design, Variáveis, Tipografia e Seções Principais
+   Localização para edições:
+   - Alterar cores da paleta: seção :root logo abaixo
+   - Alterar fontes e tamanhos: seção TIPOGRAFIA E VARIÁVEIS
+   - Alterar espaçamentos e aparência de cada seção: blocos identificados abaixo
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS DA IDENTIDADE VISUAL (PALETA EXCLUSIVA DE 5 CORES)
+   ========================================================================== */
+:root {
+    /* Cores principais obrigatórias */
+    --cor-roxo: #871abb;
+    --cor-preto: #000000;
+    --cor-bege: #fff9f1;
+    /* Fundo exclusivo da seção "Nossas Especialidades" na página inicial */
+    --cor-bege-especialidades: #ffffff;
+    --cor-amarelo: #ffcf0e;
+    --cor-branco: #ffffff;
+
+    /* Transparências derivadas exclusivamente das 5 cores permitidas */
+    --cor-roxo-suave: rgba(135, 26, 187, 0.12);
+    --cor-roxo-medio: rgba(135, 26, 187, 0.25);
+    --cor-preto-suave: rgba(0, 0, 0, 0.08);
+    --cor-preto-texto-suave: rgba(0, 0, 0, 0.72);
+    --cor-preto-vidro: rgba(0, 0, 0, 0.94);
+    --cor-bege-suave: rgba(255, 249, 241, 0.35);
+    --cor-amarelo-suave: rgba(255, 207, 14, 0.18);
+    --cor-branco-suave: rgba(255, 255, 255, 0.12);
+    --cor-branco-texto-suave: rgba(255, 255, 255, 0.8);
+
+    /* Gradientes construídos exclusivamente com as cores permitidas */
+    --gradiente-roxo-preto: linear-gradient(135deg, var(--cor-roxo) 0%, var(--cor-preto) 100%);
+    --gradiente-preto-roxo: linear-gradient(145deg, var(--cor-preto) 20%, var(--cor-roxo) 100%);
+    --gradiente-bege-amarelo: linear-gradient(135deg, var(--cor-bege) 0%, var(--cor-amarelo) 100%);
+
+    /* Tipografia principal (altere aqui para trocar as fontes do site) */
+    --fonte-titulos: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --fonte-corpo: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    /* Dimensões e espaçamentos estruturais */
+    --largura-maxima: 1240px;
+    --espaco-secao: clamp(4.5rem, 7vw, 7rem);
+    --raio-pequeno: 10px;
+    --raio-medio: 18px;
+    --raio-grande: 28px;
+    --altura-cabecalho: 82px;
+
+    /* Sombras baseadas estritamente em preto e roxo com transparência */
+    --sombra-cartao: 0 14px 36px rgba(0, 0, 0, 0.08);
+    --sombra-destaque: 0 18px 42px rgba(135, 26, 187, 0.22);
+
+    /* Transição padrão de interface */
+    --transicao-padrao: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   2. ESTILOS GERAIS DO DOCUMENTO E UTILITÁRIOS DE LAYOUT
+   ========================================================================== */
+body {
+    font-family: var(--fonte-corpo);
+    background-color: var(--cor-branco);
+    color: var(--cor-preto);
+}
+
+/* Classe de contêiner centralizado */
+.container {
+    width: min(100% - 2.5rem, var(--largura-maxima));
+    margin-inline: auto;
+}
+
+/* Espaçamento padrão entre todas as seções */
+.secao {
+    padding-block: var(--espaco-secao);
+    position: relative;
+}
+
+/* Compensa a altura do cabeçalho fixo ao navegar via âncoras */
+section[id] {
+    scroll-margin-top: calc(var(--altura-cabecalho) + 12px);
+}
+
+/* Foco visível para acessibilidade em navegação por teclado */
+:focus-visible {
+    outline: 3px solid var(--cor-amarelo);
+    outline-offset: 3px;
+}
+
+/* Classe utilitária para leitores de tela */
+.apenas-leitor-tela {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   3. TIPOGRAFIA E CABEÇALHOS DE SEÇÃO
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulos);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+/* Cabeçalho padrão reutilizado no topo de cada seção */
+.cabecalho-secao {
+    max-width: 720px;
+    margin-bottom: 3.25rem;
+}
+
+.cabecalho-secao--centralizado {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.etiqueta-secao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    background-color: var(--cor-roxo-suave);
+    color: var(--cor-roxo);
+}
+
+.etiqueta-secao--clara {
+    background-color: var(--cor-branco-suave);
+    color: var(--cor-amarelo);
+}
+
+.etiqueta-secao--preta {
+    background-color: var(--cor-preto);
+    color: var(--cor-amarelo);
+}
+
+.titulo-secao {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.subtitulo-secao {
+    font-size: clamp(1rem, 1.4vw, 1.14rem);
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.7;
+}
+
+.subtitulo-secao--claro {
+    color: var(--cor-branco-texto-suave);
+}
+
+/* Destaque editorial em palavras-chave de títulos */
+.destaque-roxo {
+    color: var(--cor-roxo);
+}
+
+.destaque-amarelo {
+    color: var(--cor-amarelo);
+}
+
+/* ==========================================================================
+   4. HEADER - Cabeçalho fixo e navegação principal
+   ========================================================================== */
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--altura-cabecalho);
+    z-index: 1000;
+    background-color: var(--cor-preto-vidro);
+    border-bottom: 1px solid var(--cor-branco-suave);
+    backdrop-filter: blur(10px);
+    transition: background-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.cabecalho--rolado {
+    background-color: var(--cor-preto);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cabecalho__conteudo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* Exibe somente o nome tipográfico da logo no menu de navegação, sem o desenho do celular */
+.cabecalho__logo {
+    position: relative;
+    display: block;
+    width: 168px;
+    height: 55px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: var(--raio-pequeno);
+    transition: transform var(--transicao-padrao);
+}
+
+.cabecalho__logo:hover {
+    transform: translateY(-1px);
+}
+
+.cabecalho__logo img {
+    position: absolute;
+    top: -58px;
+    left: -6px;
+    width: 178px;
+    height: 178px;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* Menu de navegação desktop */
+.navegacao__lista {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.navegacao__link {
+    position: relative;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cor-branco);
+    padding-block: 0.45rem;
+    transition: color var(--transicao-padrao);
+}
+
+.navegacao__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--cor-amarelo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transicao-padrao);
+}
+
+.navegacao__link:hover,
+.navegacao__link--ativo {
+    color: var(--cor-amarelo);
+}
+
+.navegacao__link:hover::after,
+.navegacao__link--ativo::after {
+    transform: scaleX(1);
+}
+
+.cabecalho__acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+/* Botão hamburguer exibido apenas em telas menores */
+.botao-menu-mobile {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--raio-pequeno);
+    border: 1px solid var(--cor-branco-suave);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    transition: border-color var(--transicao-padrao), background-color var(--transicao-padrao);
+}
+
+.botao-menu-mobile:hover {
+    border-color: var(--cor-amarelo);
+    background-color: var(--cor-branco-suave);
+}
+
+.botao-menu-mobile__linha {
+    width: 22px;
+    height: 2px;
+    background-color: var(--cor-branco);
+    transition: transform var(--transicao-padrao), opacity var(--transicao-padrao);
+}
+
+.botao-menu-mobile[aria-expanded="true"] .botao-menu-mobile__linha:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.botao-menu-mobile[aria-expanded="true"] .botao-menu-mobile__linha:nth-child(2) {
+    opacity: 0;
+}
+
+.botao-menu-mobile[aria-expanded="true"] .botao-menu-mobile__linha:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   5. HERO SECTION - Apresentação principal
+   ========================================================================== */
+.hero {
+    padding-top: calc(var(--altura-cabecalho) + clamp(3rem, 6vw, 5.5rem));
+    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Halo geométrico decorativo respeitando a paleta */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -140px;
+    right: -120px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(135, 26, 187, 0.36) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -160px;
+    left: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 207, 14, 0.14) 0%, rgba(0, 0, 0, 0) 72%);
+    pointer-events: none;
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 3.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero__etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.hero__etiqueta-ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--cor-roxo);
+}
+
+.hero__titulo {
+    font-size: clamp(2.35rem, 4.7vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+}
+
+.hero__descricao {
+    font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+    color: var(--cor-branco-texto-suave);
+    max-width: 56ch;
+    margin-bottom: 2.25rem;
+    line-height: 1.7;
+}
+
+.hero__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.75rem;
+}
+
+/* Pilares resumidos na base do conteúdo textual do Hero */
+.hero__pilares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--cor-branco-suave);
+}
+
+.hero__pilar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--cor-bege);
+}
+
+.hero__pilar-icone {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background-color: var(--cor-amarelo);
+    transform: rotate(45deg);
+}
+
+.hero__visual {
+    position: relative;
+}
+
+.hero__imagem {
+    width: 100%;
+    height: auto;
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra-destaque);
+}
+
+/* ==========================================================================
+   6. SEÇÃO SOBRE A AGÊNCIA - História, propósito e posicionamento
+   ========================================================================== */
+.sobre {
+    background-color: var(--cor-branco);
+}
+
+.sobre__grade-principal {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 3.5rem;
+    margin-bottom: 4rem;
+}
+
+.sobre__ilustracao {
+    width: 100%;
+    border-radius: var(--raio-grande);
+    overflow: hidden;
+    box-shadow: var(--sombra-cartao);
+    background-color: var(--cor-bege);
+}
+
+.sobre__ilustracao--quem-somos {
+    aspect-ratio: 4 / 5;
+}
+
+.sobre__ilustracao--agencia {
+    aspect-ratio: 1 / 1;
+}
+
+.sobre__imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-orientation: from-image;
+}
+
+.sobre__imagem--quem-somos {
+    object-position: 50% 60%;
+}
+
+.sobre__imagem--agencia {
+    object-position: 50% 66%;
+}
+
+.sobre__texto {
+    font-size: 1.04rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+}
+
+.sobre__destaques {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.sobre__bloco-info {
+    padding: 1.35rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-bege);
+    border-left: 4px solid var(--cor-roxo);
+}
+
+.sobre__bloco-info h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+    color: var(--cor-preto);
+}
+
+.sobre__bloco-info p {
+    font-size: 0.92rem;
+    color: var(--cor-preto-texto-suave);
+}
+
+/* Tríade institucional alternando fundos preto, bege e roxo */
+.sobre__triade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.cartao-institucional {
+    padding: 2.25rem;
+    border-radius: var(--raio-medio);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: transform var(--transicao-padrao);
+}
+
+.cartao-institucional:hover {
+    transform: translateY(-6px);
+}
+
+.cartao-institucional--preto {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+}
+
+.cartao-institucional--bege {
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+}
+
+.cartao-institucional--roxo {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+}
+
+.cartao-institucional__etiqueta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cor-amarelo);
+}
+
+.cartao-institucional--bege .cartao-institucional__etiqueta {
+    color: var(--cor-roxo);
+}
+
+.cartao-institucional h3 {
+    font-size: 1.5rem;
+}
+
+.cartao-institucional p,
+.cartao-institucional li {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    opacity: 0.92;
+}
+
+.cartao-institucional__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.cartao-institucional__lista li::before {
+    content: "• ";
+    color: var(--cor-amarelo);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   7. SEÇÃO DE DIFERENCIAIS - Cards sobre fundo bege
+   ========================================================================== */
+.diferenciais {
+    background-color: var(--cor-bege);
+}
+
+.diferenciais__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   8. SEÇÃO DE SERVIÇOS - Catálogo de atuação da agência
+   ========================================================================== */
+.servicos {
+    background-color: var(--cor-branco);
+}
+
+.servicos__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   9. SEÇÃO DE PROCESSO DE TRABALHO - Linha do tempo de 5 etapas
+   ========================================================================== */
+.processo {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    overflow: hidden;
+}
+
+.processo__trilha {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    position: relative;
+}
+
+/* Linha conectora horizontal entre os cards de processo no desktop */
+.processo__trilha::before {
+    content: "";
+    position: absolute;
+    top: 38px;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background-color: var(--cor-bege-suave);
+    z-index: 0;
+}
+
+/* ==========================================================================
+   10. SEÇÃO DE PORTFÓLIO E PROJETOS - Filtros dinâmicos e cards
+   ========================================================================== */
+.portfolio {
+    background-color: var(--cor-branco);
+}
+
+.portfolio__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Grade adaptativa em CSS Grid com centralização automática para poucos projetos */
+.portfolio[id] {
+    scroll-margin-top: calc(var(--altura-cabecalho) + 1rem);
+}
+
+.portfolio__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    justify-content: center;
+    gap: 2rem;
+}
+
+.portfolio__grid--um {
+    grid-template-columns: minmax(min(100%, 340px), 520px);
+}
+
+/* Mantém largura total equivalente a 3 cards exclusivamente no portfólio da Empresa */
+.portfolio__grid--um[data-grade-responsavel="empresa"],
+#grade-projetos.portfolio__grid--um {
+    grid-template-columns: 1fr;
+}
+
+.portfolio__grid--dois {
+    grid-template-columns: repeat(2, minmax(min(100%, 320px), 480px));
+}
+
+/* ==========================================================================
+   11. SEÇÃO DE RESULTADOS - Indicadores numéricos demonstrativos
+   ========================================================================== */
+.resultados {
+    background: var(--gradiente-roxo-preto);
+    color: var(--cor-branco);
+}
+
+.resultados__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.resultados__aviso {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--cor-bege);
+}
+
+/* ==========================================================================
+   12. SEÇÃO DE DEPOIMENTOS - Carrossel demonstrativo de clientes
+   ========================================================================== */
+.depoimentos {
+    background-color: #ffffff;
+}
+
+.depoimentos__topo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.75rem;
+}
+
+.depoimentos__topo .cabecalho-secao {
+    margin-bottom: 0;
+}
+
+.depoimentos__controles {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.carrossel__janela {
+    overflow: hidden;
+    width: 100%;
+}
+
+.carrossel__trilha {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carrossel__paginacao {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+}
+
+.depoimentos__aviso {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.86rem;
+    color: var(--cor-preto-texto-suave);
+}
+
+/* ==========================================================================
+   13. SEÇÃO DE CONTATO - Formulário comercial e canais
+   ========================================================================== */
+.contato {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+}
+
+.contato__grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.contato__canais {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.contato__canal {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-branco-suave);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: border-color var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+.contato__canal:hover {
+    border-color: var(--cor-amarelo);
+    transform: translateX(4px);
+}
+
+.contato__canal-icone {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.contato__canal-rotulo {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cor-bege);
+}
+
+.contato__canal-valor {
+    font-weight: 600;
+    color: var(--cor-branco);
+}
+
+.contato__redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.contato__formulario-card {
+    background-color: var(--cor-branco);
+    color: var(--cor-preto);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra-destaque);
+}
+
+/* ==========================================================================
+   15. FOOTER - Rodapé institucional completo
+   ========================================================================== */
+.rodape {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    border-top: 4px solid var(--cor-roxo);
+    padding-top: 4.5rem;
+    padding-bottom: 2.25rem;
+}
+
+.rodape__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr 1fr 1.1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--cor-branco-suave);
+}
+
+.rodape__logo {
+    margin-bottom: 1.25rem;
+    display: inline-block;
+}
+
+.rodape__logo img {
+    height: 96px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--raio-pequeno);
+}
+
+.rodape__descricao {
+    font-size: 0.95rem;
+    color: var(--cor-branco-texto-suave);
+    max-width: 34ch;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.rodape__titulo-coluna {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cor-amarelo);
+    margin-bottom: 1.15rem;
+}
+
+.rodape__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.rodape__link {
+    font-size: 0.92rem;
+    color: var(--cor-branco-texto-suave);
+    transition: color var(--transicao-padrao), transform var(--transicao-padrao);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-align: left;
+}
+
+.rodape__link:hover {
+    color: var(--cor-amarelo);
+    transform: translateX(3px);
+}
+
+.rodape__base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    font-size: 0.88rem;
+    color: var(--cor-branco-texto-suave);
+}
+
+.rodape__links-legais {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.rodape__privacidade-btn {
+    color: var(--cor-bege);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color var(--transicao-padrao);
+}
+
+/* ==========================================================================
+   16. CABEÇALHO INTERNO DE SUBPÁGINAS E SEÇÕES COMPLEMENTARES
+   Finalidade: Padronizar o banner introdutório de todas as subpáginas e
+   organizar a grade de equipe e chamadas para subpáginas na Home.
+   ========================================================================== */
+.cabecalho-pagina {
+    padding-top: calc(var(--altura-cabecalho) + clamp(3rem, 5.5vw, 4.75rem));
+    padding-bottom: clamp(3rem, 5.5vw, 4.5rem);
+    background: var(--gradiente-preto-roxo);
+    color: var(--cor-branco);
+    position: relative;
+    overflow: hidden;
+}
+
+.cabecalho-pagina__trilha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-bege);
+    margin-bottom: 1.1rem;
+}
+
+.cabecalho-pagina__trilha a:hover {
+    color: var(--cor-amarelo);
+    text-decoration: underline;
+}
+
+.cabecalho-pagina__titulo {
+    font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    max-width: 18ch;
+}
+
+.cabecalho-pagina__descricao {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    color: var(--cor-branco-texto-suave);
+    max-width: 62ch;
+    line-height: 1.7;
+}
+
+/* Rodapé de seção na página inicial direcionando para as subpáginas */
+.secao__acao-rodape {
+    margin-top: 2.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--cor-preto-suave);
+}
+
+.secao__acao-rodape--escuro {
+    border-top-color: var(--cor-branco-suave);
+}
+
+.secao__acao-texto {
+    font-size: 0.98rem;
+    color: var(--cor-preto-texto-suave);
+    max-width: 54ch;
+}
+
+.secao__acao-rodape--escuro .secao__acao-texto {
+    color: var(--cor-branco-texto-suave);
+}
+
+/* Grade centralizada de integrantes da equipe na subpágina Sobre Nós */
+.equipe {
+    background-color: var(--cor-branco);
+}
+
+.equipe__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+/* Bloco de chamada final para contato nas subpáginas */
+.chamada-contato {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+}
+
+.chamada-contato__caixa {
+    background: var(--gradiente-roxo-preto);
+    border: 1px solid var(--cor-branco-suave);
+    border-radius: var(--raio-grande);
+    padding: clamp(2.25rem, 4.5vw, 3.75rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.chamada-contato__texto {
+    max-width: 56ch;
+}
+
+.chamada-contato__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Garante espaçamento no rodapé para o botão flutuante do WhatsApp não cobrir texto */
+.rodape {
+    padding-bottom: 4.5rem;
+}

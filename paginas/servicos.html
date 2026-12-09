@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça todos os serviços da Frames Social Mídias: branding, identidade visual, redes sociais, conteúdo, tráfego pago, sites, SEO e consultoria.">
+    <title>Serviços | Frames Social Mídias</title>
+
+    <link rel="icon" type="image/png" href="../assets/logo/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/reset.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/components.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body data-pagina="servicos" data-base="..">
+
+    <!-- INÍCIO: Cabeçalho global padronizado -->
+    <header class="cabecalho" id="cabecalho">
+        <div class="container cabecalho__conteudo">
+            <a href="../index.html" class="cabecalho__logo" aria-label="Voltar ao início - Frames Social Mídias">
+                <img src="../assets/logo/Logo.png" alt="Logotipo Frames Social Mídias" id="logo-cabecalho">
+            </a>
+
+            <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
+                <ul class="navegacao__lista">
+                    <li><a href="../index.html" class="navegacao__link">Início</a></li>
+                    <li><a href="sobre.html" class="navegacao__link">Sobre nós</a></li>
+                    <li><a href="servicos.html" class="navegacao__link navegacao__link--ativo" aria-current="page">Serviços</a></li>
+                    <li><a href="projetos.html" class="navegacao__link">Projetos</a></li>
+                    <li><a href="contato.html" class="navegacao__link">Contato</a></li>
+                    <li class="navegacao__cta-mobile">
+                        <a href="contato.html" class="botao botao--cabecalho">Vamos conversar</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="cabecalho__acoes">
+                <a href="contato.html" class="botao botao--cabecalho">Vamos conversar?</a>
+                <button type="button" class="botao-menu-mobile" id="botao-menu-mobile" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-principal">
+                    <span class="botao-menu-mobile__linha"></span>
+                    <span class="botao-menu-mobile__linha"></span>
+                    <span class="botao-menu-mobile__linha"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- FIM: Cabeçalho global -->
+
+    <main id="conteudo-principal">
+
+        <!-- INÍCIO: Cabeçalho interno da página Serviços -->
+        <section class="cabecalho-pagina">
+            <div class="container revelar">
+                <nav class="cabecalho-pagina__trilha" aria-label="Trilha de navegação">
+                    <a href="../index.html">Início</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Serviços</span>
+                </nav>
+                <h1 class="cabecalho-pagina__titulo">
+                    Soluções digitais para <span class="destaque-amarelo">construir, posicionar e escalar</span>
+                </h1>
+                <p class="cabecalho-pagina__descricao">
+                    Explore em detalhes cada serviço da agência, seus benefícios, objetivo estratégico e solicite atendimento direto pelo WhatsApp.
+                </p>
+            </div>
+        </section>
+        <!-- FIM: Cabeçalho interno -->
+
+        <!-- INÍCIO: Catálogo Completo e Detalhado de Serviços (JS/data.js) -->
+        <section class="secao servicos">
+            <div class="container">
+                <div class="cabecalho-secao revelar">
+                    <span class="etiqueta-secao">Catálogo completo</span>
+                    <h2 class="titulo-secao">
+                        Frentes integradas para <span class="destaque-roxo">cada desafio do negócio</span>
+                    </h2>
+                </div>
+
+                <!-- data-modo="detalhado" renderiza descrição, benefícios, objetivo estratégico e botão WhatsApp -->
+                <div class="servicos__grid" id="lista-servicos" data-modo="detalhado"></div>
+            </div>
+        </section>
+        <!-- FIM: Catálogo Completo de Serviços -->
+
+        <!-- INÍCIO: Chamada para Diagnóstico Personalizado -->
+        <section class="secao chamada-contato">
+            <div class="container">
+                <div class="chamada-contato__caixa revelar">
+                    <div class="chamada-contato__texto">
+                        <span class="etiqueta-secao etiqueta-secao--clara">Diagnóstico sob medida</span>
+                        <h2 class="titulo-secao">Não tem certeza de qual serviço priorizar agora?</h2>
+                        <p class="subtitulo-secao subtitulo-secao--claro">
+                            Converse com nossa equipe pelo WhatsApp ou envie uma mensagem pela página de contato para recomendarmos a combinação ideal para o seu momento.
+                        </p>
+                    </div>
+                    <div class="chamada-contato__acoes">
+                        <a href="#" class="botao botao--cabecalho" data-whatsapp-link>Solicitar diagnóstico no WhatsApp</a>
+                        <a href="contato.html" class="botao botao--secundario-claro">Preencher formulário</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FIM: Chamada para Diagnóstico -->
+
+    </main>
+
+    <!-- INÍCIO: Rodapé global -->
+    <footer class="rodape" id="rodape">
+        <div class="container">
+            <div class="rodape__grid">
+                <div>
+                    <a href="../index.html" class="rodape__logo" id="rodape-logo-link" aria-label="Voltar ao início">
+                        <img src="../assets/logo/Logo.png" alt="Logotipo Frames Social Mídias" id="logo-rodape">
+                    </a>
+                    <p class="rodape__descricao" id="rodape-descricao">Agência estratégica de marketing digital, branding e tecnologia.</p>
+                    <div class="contato__redes" id="rodape-redes" aria-label="Redes sociais no rodapé"></div>
+                </div>
+                <div>
+                    <h3 class="rodape__titulo-coluna">Navegação</h3>
+                    <ul class="rodape__lista" id="rodape-links-rapidos"></ul>
+                </div>
+                <div>
+                    <h3 class="rodape__titulo-coluna">Serviços</h3>
+                    <ul class="rodape__lista" id="rodape-servicos"></ul>
+                </div>
+                <div>
+                    <h3 class="rodape__titulo-coluna">Contato</h3>
+                    <ul class="rodape__lista" id="rodape-contato"></ul>
+                </div>
+            </div>
+            <div class="rodape__base">
+                <p id="rodape-direitos">&copy; 2026 Frames Social Mídias. Todos os direitos reservados.</p>
+                <div class="rodape__links-legais">
+                    <button type="button" class="rodape__privacidade-btn" id="btn-politica-privacidade">Política de Privacidade</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- FIM: Rodapé global -->
+
+    <div class="modal" id="modal-global" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+        <div class="modal__caixa">
+            <button type="button" class="modal__fechar" id="modal-fechar" aria-label="Fechar janela">&times;</button>
+            <span class="modal__etiqueta" id="modal-etiqueta"></span>
+            <h2 class="modal__titulo" id="modal-titulo"></h2>
+            <img src="" alt="" class="modal__imagem" id="modal-imagem" hidden>
+            <div class="modal__conteudo" id="modal-conteudo"></div>
+            <div class="modal__rodape" id="modal-rodape"></div>
+        </div>
+    </div>
+
+    <script src="../JS/data.js"></script>
+    <script src="../JS/whatsapp.js"></script>
+    <script src="../JS/navigation.js"></script>
+    <script src="../JS/animations.js"></script>
+    <script src="../JS/main.js"></script>
+</body>
+</html>

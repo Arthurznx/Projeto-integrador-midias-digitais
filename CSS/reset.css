@@ -1,0 +1,79 @@
+/* ==========================================================================
+   RESET CSS - Normalização de estilos padrão dos navegadores
+   Finalidade: Garantir consistência visual entre diferentes navegadores,
+   removendo margens padrão e padronizando box-sizing, imagens e botões.
+   ========================================================================== */
+
+/* Define box-sizing border-box em todos os elementos para facilitar cálculos de layout */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Configura rolagem suave nativa e tamanho base acessível da fonte */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Remove estilos padrão de corpo e garante altura mínima da janela */
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* Padroniza mídias responsivas para nunca ultrapassarem seus contêineres */
+img,
+picture,
+svg,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* Remove marcadores padrão de listas */
+ul,
+ol {
+    list-style: none;
+}
+
+/* Remove sublinhado padrão de links mantendo herança de cor */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Garante que elementos de formulário herdem fonte e tamanho do documento */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* Define cursor interativo e remove bordas padrão de botões */
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Evita quebra descontrolada de títulos e parágrafos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    overflow-wrap: break-word;
+}

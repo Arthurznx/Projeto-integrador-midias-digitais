@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-label="Capa ilustrativa do projeto de Branding">
+  <rect width="600" height="420" fill="#000000"/>
+  <circle cx="490" cy="95" r="140" fill="#871abb" fill-opacity="0.35"/>
+  <rect x="64" y="64" width="230" height="292" rx="20" fill="#fff9f1"/>
+  <circle cx="179" cy="175" r="56" fill="#000000"/>
+  <polygon points="158,155 179,200 200,155 188,155 179,176 170,155" fill="#ffcf0e"/>
+  <rect x="96" y="256" width="166" height="12" rx="6" fill="#000000"/>
+  <rect x="116" y="280" width="126" height="8" rx="4" fill="#871abb"/>
+  <rect x="326" y="96" width="210" height="110" rx="18" fill="#871abb"/>
+  <text x="352" y="142" font-family="'Space Grotesk', Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">BRANDBOOK</text>
+  <text x="352" y="168" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="600" fill="#ffcf0e">Posicionamento &amp; Voz</text>
+  <rect x="326" y="226" width="210" height="130" rx="18" fill="#ffffff"/>
+  <circle cx="370" cy="272" r="18" fill="#871abb"/>
+  <circle cx="414" cy="272" r="18" fill="#ffcf0e"/>
+  <circle cx="458" cy="272" r="18" fill="#000000"/>
+  <circle cx="502" cy="272" r="18" fill="#fff9f1"/>
+  <rect x="352" y="314" width="156" height="10" rx="5" fill="#000000"/>
+</svg>

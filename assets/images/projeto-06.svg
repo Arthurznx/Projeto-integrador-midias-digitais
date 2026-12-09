@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-label="Capa ilustrativa do projeto integrado de Branding e Web">
+  <rect width="600" height="420" fill="#ffffff"/>
+  <rect x="0" y="0" width="260" height="420" fill="#000000"/>
+  <circle cx="130" cy="140" r="68" fill="#871abb"/>
+  <circle cx="130" cy="140" r="32" fill="#ffcf0e"/>
+  <rect x="52" y="246" width="156" height="16" rx="8" fill="#ffffff"/>
+  <rect x="52" y="276" width="112" height="10" rx="5" fill="#fff9f1"/>
+  <rect x="52" y="310" width="136" height="40" rx="20" fill="#ffcf0e"/>
+
+  <rect x="296" y="54" width="256" height="146" rx="18" fill="#fff9f1"/>
+  <text x="324" y="106" font-family="'Space Grotesk', Arial, sans-serif" font-size="20" font-weight="700" fill="#000000">Estratégia 360°</text>
+  <rect x="324" y="126" width="180" height="10" rx="5" fill="#871abb"/>
+  <rect x="324" y="148" width="140" height="10" rx="5" fill="#000000" fill-opacity="0.3"/>
+
+  <rect x="296" y="220" width="256" height="146" rx="18" fill="#871abb"/>
+  <rect x="324" y="252" width="110" height="82" rx="12" fill="#ffffff"/>
+  <rect x="448" y="252" width="76" height="36" rx="10" fill="#ffcf0e"/>
+  <rect x="448" y="298" width="76" height="36" rx="10" fill="#000000"/>
+</svg>

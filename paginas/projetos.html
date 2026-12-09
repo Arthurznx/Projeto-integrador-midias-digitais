@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio demonstrativo da Frames Social Mídias com filtros por categoria em Branding, Social Media, Identidade Visual, Web e Campanhas.">
+    <title>Projetos | Frames Social Mídias</title>
+
+    <link rel="icon" type="image/png" href="../assets/logo/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/reset.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/components.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body data-pagina="projetos" data-base="..">
+
+    <!-- INÍCIO: Cabeçalho global padronizado -->
+    <header class="cabecalho" id="cabecalho">
+        <div class="container cabecalho__conteudo">
+            <a href="../index.html" class="cabecalho__logo" aria-label="Voltar ao início - Frames Social Mídias">
+                <img src="../assets/logo/Logo.png" alt="Logotipo Frames Social Mídias" id="logo-cabecalho">
+            </a>
+
+            <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
+                <ul class="navegacao__lista">
+                    <li><a href="../index.html" class="navegacao__link">Início</a></li>
+                    <li><a href="sobre.html" class="navegacao__link">Sobre nós</a></li>
+                    <li><a href="servicos.html" class="navegacao__link">Serviços</a></li>
+                    <li><a href="projetos.html" class="navegacao__link navegacao__link--ativo" aria-current="page">Projetos</a></li>
+                    <li><a href="contato.html" class="navegacao__link">Contato</a></li>
+                    <li class="navegacao__cta-mobile">
+                        <a href="contato.html" class="botao botao--cabecalho">Vamos conversar</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="cabecalho__acoes">
+                <a href="contato.html" class="botao botao--cabecalho">Vamos conversar?</a>
+                <button type="button" class="botao-menu-mobile" id="botao-menu-mobile" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-principal">
+                    <span class="botao-menu-mobile__linha"></span>
+                    <span class="botao-menu-mobile__linha"></span>
+                    <span class="botao-menu-mobile__linha"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- FIM: Cabeçalho global -->
+
+    <main id="conteudo-principal">
+
+        <!-- INÍCIO: Cabeçalho interno da página Projetos -->
+        <section class="cabecalho-pagina">
+            <div class="container revelar">
+                <nav class="cabecalho-pagina__trilha" aria-label="Trilha de navegação">
+                    <a href="../index.html">Início</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Projetos</span>
+                </nav>
+                <h1 class="cabecalho-pagina__titulo">
+                    Portfólios da agência e <span class="destaque-amarelo">da nossa equipe</span>
+                </h1>
+                <p class="cabecalho-pagina__descricao">
+                    Explore os projetos institucionais da empresa e os trabalhos individuais de Guilherme, Arthur e Beatriz, com filtros independentes e galeria de imagens em cada card.
+                </p>
+            </div>
+        </section>
+        <!-- FIM: Cabeçalho interno -->
+
+        <!-- ==================================================================
+             INÍCIO: Área 1 — Portfólio da Empresa
+             ================================================================== -->
+        <section class="secao portfolio" id="portfolio-empresa" data-portfolio-area data-responsavel="empresa">
+            <div class="container">
+                <div class="portfolio-cabecalho revelar">
+                    <div class="portfolio-cabecalho__info">
+                        <span class="etiqueta-secao">01. Institucional &amp; Coletivo</span>
+                        <h2 class="titulo-secao">
+                            Portfólio da <span class="destaque-roxo">Empresa</span>
+                        </h2>
+                        <p class="subtitulo-secao">
+                            Projetos institucionais, campanhas comerciais e entregas multidisciplinares desenvolvidas coletivamente em nome da agência.
+                        </p>
+                    </div>
+                    <!-- Identificação visual institucional preenchida via JS/portfolio.js -->
+                    <div class="portfolio-identificacao" data-portfolio-identificacao></div>
+                </div>
+
+                <div class="portfolio__filtros" data-filtros-responsavel="empresa" role="tablist" aria-label="Filtrar projetos da Empresa por categoria">
+                    <button type="button" class="botao-filtro botao-filtro--ativo" data-categoria="Todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="botao-filtro" data-categoria="Branding" aria-pressed="false">Branding</button>
+                    <button type="button" class="botao-filtro" data-categoria="Identidade Visual" aria-pressed="false">Identidade Visual</button>
+                    <button type="button" class="botao-filtro" data-categoria="Social Media" aria-pressed="false">Social Media</button>
+                    <button type="button" class="botao-filtro" data-categoria="Desenvolvimento Web" aria-pressed="false">Desenvolvimento Web</button>
+                    <button type="button" class="botao-filtro" data-categoria="Campanhas" aria-pressed="false">Campanhas</button>
+                </div>
+
+                <div class="portfolio__grid" data-grade-responsavel="empresa"></div>
+            </div>
+        </section>
+        <!-- FIM: Área 1 — Portfólio da Empresa -->
+
+        <!-- ==================================================================
+             INÍCIO: Área 2 — Portfólio de Guilherme
+             ================================================================== -->
+        <section class="secao portfolio portfolio--bege" id="portfolio-guilherme" data-portfolio-area data-responsavel="guilherme">
+            <div class="container">
+                <div class="portfolio-cabecalho revelar">
+                    <div class="portfolio-cabecalho__info">
+                        <span class="etiqueta-secao etiqueta-secao--preta">02. Portfólio Individual</span>
+                        <h2 class="titulo-secao">
+                            Portfólio de <span class="destaque-roxo">Guilherme</span>
+                        </h2>
+                        <p class="subtitulo-secao">
+                            Projetos individuais focados em direção criativa, sistemas visuais, design editorial e construção de identidades de marca.
+                        </p>
+                    </div>
+                    <!-- Fotografia compartilhada automaticamente de EQUIPE_AGENCIA (JS/data.js) -->
+                    <div class="portfolio-identificacao" data-portfolio-identificacao></div>
+                </div>
+
+                <div class="portfolio__filtros" data-filtros-responsavel="guilherme" role="tablist" aria-label="Filtrar projetos de Guilherme por categoria">
+                    <button type="button" class="botao-filtro botao-filtro--ativo" data-categoria="Todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="botao-filtro" data-categoria="Branding" aria-pressed="false">Branding</button>
+                    <button type="button" class="botao-filtro" data-categoria="Identidade Visual" aria-pressed="false">Identidade Visual</button>
+                    <button type="button" class="botao-filtro" data-categoria="Social Media" aria-pressed="false">Social Media</button>
+                    <button type="button" class="botao-filtro" data-categoria="Desenvolvimento Web" aria-pressed="false">Desenvolvimento Web</button>
+                    <button type="button" class="botao-filtro" data-categoria="Campanhas" aria-pressed="false">Campanhas</button>
+                </div>
+
+                <div class="portfolio__grid" data-grade-responsavel="guilherme"></div>
+            </div>
+        </section>
+        <!-- FIM: Área 2 — Portfólio de Guilherme -->
+
+        <!-- ==================================================================
+             INÍCIO: Área 3 — Portfólio de Arthur
+             ================================================================== -->
+        <section class="secao portfolio" id="portfolio-arthur" data-portfolio-area data-responsavel="arthur">
+            <div class="container">
+                <div class="portfolio-cabecalho revelar">
+                    <div class="portfolio-cabecalho__info">
+                        <span class="etiqueta-secao">03. Portfólio Individual</span>
+                        <h2 class="titulo-secao">
+                            Portfólio de <span class="destaque-roxo">Arthur</span>
+                        </h2>
+                        <p class="subtitulo-secao">
+                            Projetos individuais em desenvolvimento web responsivo, interfaces orientadas à conversão, performance e estrutura técnica de SEO.
+                        </p>
+                    </div>
+                    <!-- Fotografia compartilhada automaticamente de EQUIPE_AGENCIA (JS/data.js) -->
+                    <div class="portfolio-identificacao" data-portfolio-identificacao></div>
+                </div>
+
+                <div class="portfolio__filtros" data-filtros-responsavel="arthur" role="tablist" aria-label="Filtrar projetos de Arthur por categoria">
+                    <button type="button" class="botao-filtro botao-filtro--ativo" data-categoria="Todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="botao-filtro" data-categoria="Branding" aria-pressed="false">Branding</button>
+                    <button type="button" class="botao-filtro" data-categoria="Identidade Visual" aria-pressed="false">Identidade Visual</button>
+                    <button type="button" class="botao-filtro" data-categoria="Social Media" aria-pressed="false">Social Media</button>
+                    <button type="button" class="botao-filtro" data-categoria="Desenvolvimento Web" aria-pressed="false">Desenvolvimento Web</button>
+                    <button type="button" class="botao-filtro" data-categoria="Campanhas" aria-pressed="false">Campanhas</button>
+                </div>
+
+                <div class="portfolio__grid" data-grade-responsavel="arthur"></div>
+            </div>
+        </section>
+        <!-- FIM: Área 3 — Portfólio de Arthur -->
+
+        <!-- ==================================================================
+             INÍCIO: Área 4 — Portfólio de Beatriz
+             ================================================================== -->
+        <section class="secao portfolio portfolio--bege" id="portfolio-beatriz" data-portfolio-area data-responsavel="beatriz">
+            <div class="container">
+                <div class="portfolio-cabecalho revelar">
+                    <div class="portfolio-cabecalho__info">
+                        <span class="etiqueta-secao etiqueta-secao--preta">04. Portfólio Individual</span>
+                        <h2 class="titulo-secao">
+                            Portfólio de <span class="destaque-roxo">Beatriz</span>
+                        </h2>
+                        <p class="subtitulo-secao">
+                            Projetos individuais em posicionamento estratégico, arquitetura verbal, planejamento de redes sociais e narrativa de marca.
+                        </p>
+                    </div>
+                    <!-- Fotografia compartilhada automaticamente de EQUIPE_AGENCIA (JS/data.js) -->
+                    <div class="portfolio-identificacao" data-portfolio-identificacao></div>
+                </div>
+
+                <div class="portfolio__filtros" data-filtros-responsavel="beatriz" role="tablist" aria-label="Filtrar projetos de Beatriz por categoria">
+                    <button type="button" class="botao-filtro botao-filtro--ativo" data-categoria="Todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="botao-filtro" data-categoria="Branding" aria-pressed="false">Branding</button>
+                    <button type="button" class="botao-filtro" data-categoria="Identidade Visual" aria-pressed="false">Identidade Visual</button>
+                    <button type="button" class="botao-filtro" data-categoria="Social Media" aria-pressed="false">Social Media</button>
+                    <button type="button" class="botao-filtro" data-categoria="Desenvolvimento Web" aria-pressed="false">Desenvolvimento Web</button>
+                    <button type="button" class="botao-filtro" data-categoria="Campanhas" aria-pressed="false">Campanhas</button>
+                </div>
+
+                <div class="portfolio__grid" data-grade-responsavel="beatriz"></div>
+            </div>
+        </section>
+        <!-- FIM: Área 4 — Portfólio de Beatriz -->
+
+        <!-- INÍCIO: Chamada para Novo Projeto -->
+        <section class="secao chamada-contato">
+            <div class="container">
+                <div class="chamada-contato__caixa revelar">
+                    <div class="chamada-contato__texto">
+                        <span class="etiqueta-secao etiqueta-secao--clara">Seu próximo projeto</span>
+                        <h2 class="titulo-secao">Quer construir um case sólido para a sua empresa?</h2>
+                        <p class="subtitulo-secao subtitulo-secao--claro">
+                            Compartilhe seu desafio com nossa equipe e receba uma proposta estruturada de acordo com o momento da sua marca.
+                        </p>
+                    </div>
+                    <div class="chamada-contato__acoes">
+                        <a href="contato.html" class="botao botao--cabecalho">Solicitar proposta</a>
+                        <a href="#" class="botao botao--secundario-claro" data-whatsapp-link>Falar pelo WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FIM: Chamada para Novo Projeto -->
+
+    </main>
+
+    <!-- INÍCIO: Rodapé global -->
+    <footer class="rodape" id="rodape">
+        <div class="container">
+            <div class="rodape__grid">
+                <div>
+                    <a href="../index.html" class="rodape__logo" id="rodape-logo-link" aria-label="Voltar ao início">
+                        <img src="../assets/logo/Logo.png" alt="Logotipo Frames Social Mídias" id="logo-rodape">
+                    </a>
+                    <p class="rodape__descricao" id="rodape-descricao">Agência estratégica de marketing digital, branding e tecnologia.</p>
+                    <div class="contato__redes" id="rodape-redes" aria-label="Redes sociais no rodapé"></div>
+                </div>
+                <div>
+                    <h3 class="rodape__titulo-coluna">Navegação</h3>
+                    <ul class="rodape__lista" id="rodape-links-rapidos"></ul>
+                </div>
+                <div>
+                    <h3 class="rodape__titulo-coluna">Serviços</h3>
+                    <ul class="rodape__lista" id="rodape-servicos"></ul>
+                </div>
+                <div>
+                    <h3 class="rodape__titulo-coluna">Contato</h3>
+                    <ul class="rodape__lista" id="rodape-contato"></ul>
+                </div>
+            </div>
+            <div class="rodape__base">
+                <p id="rodape-direitos">&copy; 2026 Frames Social Mídias. Todos os direitos reservados.</p>
+                <div class="rodape__links-legais">
+                    <button type="button" class="rodape__privacidade-btn" id="btn-politica-privacidade">Política de Privacidade</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- FIM: Rodapé global -->
+
+    <div class="modal" id="modal-global" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+        <div class="modal__caixa">
+            <button type="button" class="modal__fechar" id="modal-fechar" aria-label="Fechar janela">&times;</button>
+            <span class="modal__etiqueta" id="modal-etiqueta"></span>
+            <h2 class="modal__titulo" id="modal-titulo"></h2>
+            <img src="" alt="" class="modal__imagem" id="modal-imagem" hidden>
+            <div class="modal__conteudo" id="modal-conteudo"></div>
+            <div class="modal__rodape" id="modal-rodape"></div>
+        </div>
+    </div>
+
+    <script src="../JS/data.js"></script>
+    <script src="../JS/whatsapp.js"></script>
+    <script src="../JS/navigation.js"></script>
+    <script src="../JS/portfolio.js"></script>
+    <script src="../JS/animations.js"></script>
+    <script src="../JS/main.js"></script>
+</body>
+</html>

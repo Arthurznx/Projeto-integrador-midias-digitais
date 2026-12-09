@@ -1,0 +1,2182 @@
+/* ==========================================================================
+   COMPONENTS CSS - Botões, Cards, Filtros, Formulários, Modais e Animações
+   Finalidade: Centralizar componentes reutilizáveis da interface para manter
+   consistência visual e facilitar manutenções futuras.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BOTÕES E LINKS DE AÇÃO
+   ========================================================================== */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.92rem 1.7rem;
+    border-radius: 999px;
+    font-family: var(--fonte-titulos);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 2px solid transparent;
+    transition: transform var(--transicao-padrao),
+                background-color var(--transicao-padrao),
+                color var(--transicao-padrao),
+                border-color var(--transicao-padrao),
+                box-shadow var(--transicao-padrao);
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+}
+
+.botao:active {
+    transform: translateY(0);
+}
+
+/* Botão primário em Roxo (#871abb) com destaque Amarelo no hover */
+.botao--primario {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+    box-shadow: 0 10px 24px rgba(135, 26, 187, 0.28);
+}
+
+.botao--primario:hover {
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+    box-shadow: 0 12px 26px rgba(255, 207, 14, 0.3);
+}
+
+/* Botão secundário para fundos escuros */
+.botao--secundario-claro {
+    background-color: transparent;
+    color: var(--cor-branco);
+    border-color: var(--cor-bege);
+}
+
+.botao--secundario-claro:hover {
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    border-color: var(--cor-bege);
+}
+
+/* Botão secundário para fundos claros */
+.botao--secundario-escuro {
+    background-color: transparent;
+    color: var(--cor-preto);
+    border-color: var(--cor-preto);
+}
+
+.botao--secundario-escuro:hover {
+    background-color: var(--cor-preto);
+    color: var(--cor-amarelo);
+}
+
+/* Botão compacto usado no cabeçalho */
+.botao--cabecalho {
+    padding: 0.68rem 1.35rem;
+    font-size: 0.9rem;
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+}
+
+.botao--cabecalho:hover {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+}
+
+/* Botão textual com seta usada dentro de cards */
+.botao-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--fonte-titulos);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--cor-roxo);
+    margin-top: auto;
+    padding-top: 0.5rem;
+    transition: gap var(--transicao-padrao), color var(--transicao-padrao);
+}
+
+.botao-card:hover {
+    gap: 0.85rem;
+    color: var(--cor-preto);
+}
+
+/* Botão de ícone circular para redes sociais */
+.botao-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background-color: var(--cor-branco-suave);
+    color: var(--cor-branco);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.botao-social:hover {
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+    border-color: var(--cor-amarelo);
+}
+
+/* Botão social específico do WhatsApp mantendo alinhamento e proporções de .botao-social */
+.botao-social--whatsapp {
+    background-color: #25D366;
+    color: #FFFFFF;
+    border-color: #075E54;
+    box-shadow: 0 6px 16px rgba(7, 94, 84, 0.28);
+}
+
+.botao-social__icone {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: block;
+    fill: #FFFFFF;
+}
+
+.botao-social--whatsapp:hover {
+    background-color: #128C7E;
+    color: #FFFFFF;
+    border-color: #075E54;
+}
+
+.botao-social--whatsapp:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+/* Botão social específico do Instagram com gradiente oficial e ícone branco */
+.botao-social--instagram {
+    background-color: #C13584;
+    background-image: linear-gradient(
+        135deg,
+        #405DE6 0%,
+        #5851DB 11%,
+        #833AB4 24%,
+        #C13584 38%,
+        #E1306C 52%,
+        #FD1D1D 65%,
+        #F56040 76%,
+        #F77737 85%,
+        #FCAF45 93%,
+        #FFDC80 100%
+    );
+    background-size: 140% 140%;
+    background-position: 0% 50%;
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 6px 16px rgba(131, 58, 180, 0.34);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: background-position var(--transicao-padrao),
+                transform var(--transicao-padrao),
+                box-shadow var(--transicao-padrao),
+                border-color var(--transicao-padrao),
+                filter var(--transicao-padrao);
+}
+
+.botao-social--instagram .botao-social__icone {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22));
+}
+
+.botao-social--instagram:hover {
+    background-color: #833AB4;
+    background-position: 100% 50%;
+    color: #FFFFFF;
+    border-color: #FFDC80;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(225, 48, 108, 0.42), 0 0 0 3px rgba(252, 175, 69, 0.28);
+    filter: brightness(1.04) saturate(1.08);
+}
+
+.botao-social--instagram:focus-visible {
+    outline: 2px solid #FFDC80;
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   2. CARDS DE DIFERENCIAIS
+   ========================================================================== */
+.card-diferencial {
+    background-color: var(--cor-branco);
+    padding: 2.15rem;
+    border-radius: var(--raio-medio);
+    border: 2px solid transparent;
+    box-shadow: var(--sombra-cartao);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.card-diferencial:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-roxo);
+    box-shadow: var(--sombra-destaque);
+}
+
+.card-diferencial__icone {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    display: grid;
+    place-items: center;
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao);
+}
+
+.card-diferencial:hover .card-diferencial__icone {
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+}
+
+.card-diferencial__titulo {
+    font-size: 1.25rem;
+    color: var(--cor-preto);
+}
+
+.card-diferencial__descricao {
+    font-size: 0.96rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   3. CARDS DE SERVIÇOS
+   ========================================================================== */
+.card-servico {
+    background-color: var(--cor-branco);
+    border: 1.5px solid var(--cor-preto-suave);
+    border-radius: var(--raio-medio);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.card-servico:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-roxo);
+    box-shadow: var(--sombra-cartao);
+}
+
+.card-servico__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-servico__icone {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    display: grid;
+    place-items: center;
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao);
+}
+
+.card-servico:hover .card-servico__icone {
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+}
+
+.card-servico__numero {
+    font-family: var(--fonte-titulos);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--cor-roxo);
+    background-color: var(--cor-roxo-suave);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+}
+
+.card-servico__titulo {
+    font-size: 1.22rem;
+    color: var(--cor-preto);
+}
+
+.card-servico__descricao {
+    font-size: 0.95rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   4. CARDS DO PROCESSO DE TRABALHO
+   ========================================================================== */
+.card-processo {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--cor-branco-suave);
+    border-radius: var(--raio-medio);
+    padding: 1.75rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao), background-color var(--transicao-padrao);
+}
+
+.card-processo:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-amarelo);
+    background-color: rgba(135, 26, 187, 0.2);
+}
+
+.card-processo__numero {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    border: 2px solid var(--cor-amarelo);
+    font-family: var(--fonte-titulos);
+    font-weight: 700;
+    font-size: 1rem;
+    display: grid;
+    place-items: center;
+}
+
+.card-processo__titulo {
+    font-size: 1.15rem;
+    color: var(--cor-branco);
+}
+
+.card-processo__descricao {
+    font-size: 0.92rem;
+    color: var(--cor-branco-texto-suave);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. FILTROS E CARDS DE PORTFÓLIO
+   ========================================================================== */
+.botao-filtro {
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    border: 1.5px solid transparent;
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+.botao-filtro:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-roxo);
+}
+
+.botao-filtro--ativo {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+}
+
+/* Card padronizado de projeto com área fotográfica 16:9 e rodapé alinhado */
+.card-projeto {
+    height: 100%;
+    background-color: var(--cor-branco);
+    border-radius: var(--raio-medio);
+    border: 1.5px solid var(--cor-preto-suave);
+    box-shadow: var(--sombra-cartao);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transicao-padrao), box-shadow var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.card-projeto:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-roxo);
+    box-shadow: var(--sombra-destaque);
+}
+
+/* Área superior exclusiva em proporção 16:9 com bordas superiores arredondadas */
+.card-projeto__midia {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--raio-medio) var(--raio-medio) 0 0;
+    overflow: hidden;
+    background-color: var(--cor-preto);
+}
+
+/* Trilha do carrossel de imagens dentro de cada card de projeto */
+.card-projeto__trilha {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-projeto__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.card-projeto__placeholder,
+.modal-carrossel__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--gradiente-preto-roxo);
+    color: var(--cor-branco);
+}
+
+.card-projeto__placeholder-sigla {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+}
+
+.card-projeto__placeholder-texto {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cor-bege);
+}
+
+.card-projeto__imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-projeto:hover .card-projeto__imagem {
+    transform: scale(1.03);
+}
+
+.card-projeto__categoria {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 2;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.card-projeto__topo-sem-midia {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.2rem;
+}
+
+.card-projeto__categoria--inline {
+    position: static;
+    box-shadow: none;
+}
+
+/* Botões laterais discretos de navegação do carrossel por card */
+.card-projeto__seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.72);
+    color: var(--cor-branco);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    font-size: 1.35rem;
+    line-height: 1;
+    opacity: 0.86;
+    display: grid;
+    place-items: center;
+    transition: opacity var(--transicao-padrao),
+                transform var(--transicao-padrao),
+                background-color var(--transicao-padrao),
+                color var(--transicao-padrao),
+                border-color var(--transicao-padrao);
+}
+
+.card-projeto:hover .card-projeto__seta {
+    opacity: 1;
+}
+
+.card-projeto__seta--anterior {
+    left: 0.75rem;
+}
+
+.card-projeto__seta--proximo {
+    right: 0.75rem;
+}
+
+.card-projeto__seta:hover {
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    border-color: var(--cor-amarelo);
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* Indicadores (pontos) centralizados na parte inferior da fotografia */
+.card-projeto__pontos {
+    position: absolute;
+    left: 50%;
+    bottom: 0.75rem;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+.card-projeto__ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.48);
+    transition: width var(--transicao-padrao), background-color var(--transicao-padrao);
+}
+
+.card-projeto__ponto:hover {
+    background-color: var(--cor-branco);
+}
+
+.card-projeto__ponto--ativo {
+    width: 22px;
+    background-color: var(--cor-amarelo);
+}
+
+.card-projeto__ponto--video {
+    border: 1.5px solid var(--cor-amarelo);
+}
+
+/* Barra externa abaixo da mídia quando o card contém vídeo (evita sobrepor controles) */
+.card-projeto__pontos--abaixo {
+    position: static;
+    transform: none;
+    justify-content: center;
+    border-radius: 0;
+    padding: 0.45rem 0.75rem;
+    background-color: var(--cor-preto);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Estilos para vídeos integrados ao carrossel de cards e detalhes */
+.midia-video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-preto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.midia-badge-video {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 3;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background-color: var(--cor-preto);
+    color: var(--cor-amarelo);
+    border: 1.5px solid var(--cor-amarelo);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+    pointer-events: none;
+}
+
+.card-projeto__video,
+.modal-carrossel__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: var(--cor-preto);
+}
+
+.modal-carrossel__iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: var(--cor-preto);
+}
+
+.midia-video-preview {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--gradiente-preto-roxo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.midia-video-preview__thumb {
+    opacity: 0.72;
+}
+
+.midia-video-preview__overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.midia-video-preview__botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    font-family: var(--fonte-titulos);
+    font-size: 0.88rem;
+    font-weight: 700;
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+    border: 2px solid var(--cor-amarelo);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    transition: transform var(--transicao-padrao),
+                background-color var(--transicao-padrao),
+                color var(--transicao-padrao);
+}
+
+.midia-video-preview__botao:hover {
+    transform: scale(1.05);
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+}
+
+.midia-video-preview__icone {
+    font-size: 0.82rem;
+}
+
+/* Cabeçalho de cada portfólio com identificação visual do responsável */
+.portfolio--bege {
+    background-color: var(--cor-bege);
+}
+
+.portfolio--bege .botao-filtro {
+    background-color: var(--cor-branco);
+}
+
+.portfolio--bege .botao-filtro--ativo {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+}
+
+.portfolio-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.portfolio-cabecalho__info {
+    flex: 1 1 420px;
+    max-width: 660px;
+}
+
+/* Card ampliado de identificação do responsável pelo portfólio */
+.portfolio-identificacao {
+    flex: 0 1 470px;
+    min-width: 340px;
+    display: flex;
+    align-items: center;
+    gap: 1.45rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    border: 2px solid var(--cor-roxo);
+    box-shadow: var(--sombra-destaque);
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.portfolio-identificacao:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-amarelo);
+}
+
+/* Moldura ampliada em formato retrato 5:6 para valorizar a fotografia sem cortes */
+.portfolio-identificacao__moldura {
+    width: 140px;
+    height: 168px;
+    border-radius: calc(var(--raio-medio) - 4px);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid var(--cor-amarelo);
+    background-color: var(--cor-roxo);
+    display: grid;
+    place-items: center;
+}
+
+.portfolio-identificacao__moldura--empresa {
+    background-color: var(--cor-preto);
+    padding: 0.65rem;
+}
+
+.portfolio-identificacao__moldura--empresa img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.portfolio-identificacao__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+/* Ajustes individuais de enquadramento facial para cada fotografia dos portfólios */
+.portfolio-identificacao__foto--beatriz {
+    object-position: 50% 50%;
+}
+
+.portfolio-identificacao__foto--guilherme {
+    object-position: 50% 50%;
+}
+
+.portfolio-identificacao__foto--arthur {
+    object-position: 50% 48%;
+}
+
+.portfolio-identificacao__placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--gradiente-preto-roxo);
+    display: grid;
+    place-items: center;
+}
+
+.portfolio-identificacao__iniciais {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background-color: var(--cor-roxo);
+    border: 2.5px solid var(--cor-amarelo);
+    display: grid;
+    place-items: center;
+    font-family: var(--fonte-titulos);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-amarelo);
+    letter-spacing: 0.04em;
+}
+
+.portfolio-identificacao__dados {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+}
+
+.portfolio-identificacao__selo {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+}
+
+.portfolio-identificacao__nome {
+    font-family: var(--fonte-titulos);
+    font-size: 1.32rem;
+    line-height: 1.2;
+    color: var(--cor-branco);
+}
+
+.portfolio-identificacao__rotulo {
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--cor-bege);
+}
+
+.portfolio-identificacao__detalhe {
+    width: 48px;
+    height: 3px;
+    margin-top: 0.2rem;
+    border-radius: 999px;
+    background: var(--gradiente-bege-amarelo);
+}
+
+.portfolio__vazio {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    font-weight: 600;
+}
+
+.card-projeto__corpo {
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.card-projeto__titulo {
+    font-size: 1.24rem;
+    line-height: 1.3;
+    color: var(--cor-preto);
+}
+
+.card-projeto__descricao {
+    font-size: 0.94rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.65;
+}
+
+/* Identificação discreta exclusivamente textual do(s) responsável(is) no card do projeto */
+.card-projeto__responsavel {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--cor-preto-texto-suave);
+}
+
+.card-projeto__responsavel-rotulo {
+    font-weight: 700;
+    color: var(--cor-roxo);
+}
+
+.card-projeto__responsavel-nome {
+    font-weight: 600;
+    color: var(--cor-preto);
+}
+
+/* Alinha o botão de detalhes na mesma linha inferior em todos os cards */
+.card-projeto__corpo .botao-card {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--cor-preto-suave);
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* Destaque horizontal equivalente a 3 colunas EXCLUSIVO para o único projeto da Empresa */
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto,
+#grade-projetos.portfolio__grid--um .card-projeto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__midia,
+#grade-projetos.portfolio__grid--um .card-projeto__midia {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+    min-height: 360px;
+    border-radius: 0;
+}
+
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__pontos--abaixo,
+#grade-projetos.portfolio__grid--um .card-projeto__pontos--abaixo {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__corpo,
+#grade-projetos.portfolio__grid--um .card-projeto__corpo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 2.15rem 2.25rem;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__corpo:only-child,
+#grade-projetos.portfolio__grid--um .card-projeto__corpo:only-child {
+    grid-column: 1 / -1;
+}
+
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__titulo,
+#grade-projetos.portfolio__grid--um .card-projeto__titulo {
+    font-size: clamp(1.4rem, 2.2vw, 1.72rem);
+}
+
+.portfolio__grid--um[data-grade-responsavel="empresa"] .card-projeto__descricao,
+#grade-projetos.portfolio__grid--um .card-projeto__descricao {
+    font-size: 1rem;
+    line-height: 1.72;
+}
+
+/* ==========================================================================
+   6. CARDS DE RESULTADOS (CONTADORES ANIMADOS)
+   ========================================================================== */
+.card-resultado {
+    background-color: var(--cor-branco-suave);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--raio-medio);
+    padding: 2.25rem 1.75rem;
+    text-align: center;
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.card-resultado:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-amarelo);
+}
+
+.card-resultado__valor {
+    font-family: var(--fonte-titulos);
+    font-size: clamp(2.5rem, 4vw, 3.35rem);
+    font-weight: 700;
+    color: var(--cor-amarelo);
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+}
+
+.card-resultado__titulo {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cor-branco);
+    margin-bottom: 0.35rem;
+}
+
+.card-resultado__subtitulo {
+    font-size: 0.85rem;
+    color: var(--cor-bege);
+}
+
+/* ==========================================================================
+   7. CARROSSEL E CARDS DE DEPOIMENTOS
+   ========================================================================== */
+.botao-carrossel {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+.botao-carrossel:hover {
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    transform: scale(1.06);
+}
+
+.carrossel__slide {
+    flex: 0 0 50%;
+    padding-inline: 0.75rem;
+}
+
+.card-depoimento {
+    height: 100%;
+    background-color: var(--cor-branco);
+    border: 1.5px solid var(--cor-preto-suave);
+    border-radius: var(--raio-medio);
+    padding: 2.25rem;
+    box-shadow: var(--sombra-cartao);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-bottom: 4px solid var(--cor-roxo);
+}
+
+.card-depoimento__aspas {
+    font-family: var(--fonte-titulos);
+    font-size: 2.8rem;
+    line-height: 0.8;
+    color: var(--cor-roxo);
+}
+
+.card-depoimento__texto {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--cor-preto);
+}
+
+.card-depoimento__autor {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cor-preto-suave);
+}
+
+.card-depoimento__avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.card-depoimento__nome {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--cor-preto);
+}
+
+.card-depoimento__empresa {
+    font-size: 0.88rem;
+    color: var(--cor-roxo);
+    font-weight: 600;
+}
+
+.carrossel__ponto {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.25);
+    transition: width var(--transicao-padrao), background-color var(--transicao-padrao);
+}
+
+.carrossel__ponto--ativo {
+    width: 32px;
+    background-color: var(--cor-roxo);
+}
+
+/* ==========================================================================
+   8. IDENTIDADE VISUAL EXCLUSIVA — SEÇÃO "NOSSAS ESPECIALIDADES" (HOME)
+   Finalidade: Estilizar a prévia de especialidades na página inicial com
+   fundo branco puro (#ffffff), cards com contraste nítido,
+   detalhes em preto e amarelo, e ícones com destaque em roxo.
+   ========================================================================== */
+.servicos--especialidades-home {
+    background-color: #ffffff;
+    border-top: 1px solid var(--cor-preto-suave);
+    border-bottom: 1px solid var(--cor-preto-suave);
+    overflow: hidden;
+}
+
+.cabecalho-secao--especialidades {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.cabecalho-secao--especialidades .titulo-secao {
+    margin-bottom: 0;
+    color: var(--cor-preto);
+}
+
+.cabecalho-secao--especialidades .subtitulo-secao {
+    color: rgba(0, 0, 0, 0.8);
+}
+
+.servicos--especialidades-home .servicos__grid {
+    position: relative;
+    z-index: 1;
+}
+
+.servicos--especialidades-home .card-servico {
+    background-color: var(--cor-branco);
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    border-bottom: 4px solid var(--cor-roxo);
+    box-shadow: var(--sombra-cartao);
+    padding: 2.15rem;
+}
+
+.servicos--especialidades-home .card-servico:hover {
+    border-color: var(--cor-preto);
+    border-bottom-color: var(--cor-roxo);
+    box-shadow: var(--sombra-destaque);
+}
+
+.servicos--especialidades-home .card-servico__icone {
+    width: 56px;
+    height: 56px;
+    background-color: var(--cor-bege);
+    color: var(--cor-roxo);
+    border: 2px solid var(--cor-roxo);
+}
+
+.servicos--especialidades-home .card-servico:hover .card-servico__icone {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+    border-color: var(--cor-roxo);
+}
+
+.servicos--especialidades-home .card-servico__numero {
+    background-color: var(--cor-preto);
+    color: var(--cor-amarelo);
+}
+
+.servicos--especialidades-home .card-servico__titulo {
+    color: var(--cor-preto);
+}
+
+.servicos--especialidades-home .card-servico__descricao {
+    color: rgba(0, 0, 0, 0.78);
+}
+
+.servicos--especialidades-home .botao-card {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--cor-preto-suave);
+    width: 100%;
+    justify-content: space-between;
+}
+
+.servicos--especialidades-home .secao__acao-rodape {
+    border-top-color: rgba(0, 0, 0, 0.16);
+    position: relative;
+    z-index: 1;
+}
+
+.servicos--especialidades-home .secao__acao-texto {
+    color: var(--cor-preto);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   9. FORMULÁRIO DE CONTATO E VALIDAÇÃO VISUAL
+   ========================================================================== */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.formulario__duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.formulario__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.formulario__rotulo {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--cor-preto);
+}
+
+.formulario__controle {
+    width: 100%;
+    padding: 0.88rem 1rem;
+    border-radius: var(--raio-pequeno);
+    border: 1.5px solid rgba(0, 0, 0, 0.22);
+    background-color: var(--cor-branco);
+    color: var(--cor-preto);
+    font-size: 0.96rem;
+    transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.formulario__controle:focus {
+    outline: none;
+    border-color: var(--cor-roxo);
+    box-shadow: 0 0 0 4px var(--cor-roxo-suave);
+}
+
+/* Destaque de erro utilizando estritamente a paleta autorizada (Preto + Amarelo + Roxo) */
+.formulario__controle--erro {
+    border-color: var(--cor-preto);
+    background-color: var(--cor-amarelo-suave);
+}
+
+.formulario__erro {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--cor-roxo);
+    min-height: 1.1em;
+}
+
+.formulario__consentimento {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    color: var(--cor-preto-texto-suave);
+}
+
+.formulario__consentimento input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--cor-roxo);
+    flex-shrink: 0;
+}
+
+.formulario__feedback {
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--raio-pequeno);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    display: none;
+}
+
+.formulario__feedback--visivel {
+    display: block;
+}
+
+.formulario__feedback--atencao {
+    background-color: var(--cor-amarelo-suave);
+    border: 1.5px solid var(--cor-amarelo);
+    color: var(--cor-preto);
+}
+
+.formulario__feedback--sucesso {
+    background-color: var(--cor-roxo-suave);
+    border: 1.5px solid var(--cor-roxo);
+    color: var(--cor-preto);
+}
+
+.formulario__feedback--info {
+    background-color: var(--cor-bege);
+    border: 1.5px solid var(--cor-preto);
+    color: var(--cor-preto);
+}
+
+/* ==========================================================================
+   10. MODAL INTERATIVO (Projetos, Serviços e Privacidade)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+}
+
+.modal--aberto {
+    display: flex;
+}
+
+.modal__caixa {
+    width: min(100%, 720px);
+    max-height: 88vh;
+    overflow-y: auto;
+    background-color: var(--cor-branco);
+    color: var(--cor-preto);
+    border-radius: var(--raio-grande);
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    position: relative;
+    box-shadow: var(--sombra-destaque);
+}
+
+.modal--projeto .modal__caixa {
+    width: min(100%, 840px);
+}
+
+.modal__fechar {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    font-size: 1.25rem;
+    display: grid;
+    place-items: center;
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao);
+}
+
+.modal__fechar:hover {
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+}
+
+.modal__etiqueta {
+    display: inline-block;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    margin-bottom: 1rem;
+}
+
+.modal__titulo {
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    margin-bottom: 1rem;
+}
+
+.modal__imagem {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: var(--raio-medio);
+    margin-bottom: 1.5rem;
+}
+
+.modal__conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: var(--cor-preto-texto-suave);
+}
+
+.modal__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.15rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-bege-suave);
+}
+
+.modal__lista li::before {
+    content: "→ ";
+    color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+.modal__rodape {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Carrossel de imagens dentro do modal de detalhes do projeto */
+.modal-carrossel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.modal-carrossel__janela {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--raio-medio);
+    overflow: hidden;
+    background-color: var(--cor-preto);
+    border: 1.5px solid var(--cor-preto-suave);
+}
+
+.modal-carrossel__trilha {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-carrossel__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-carrossel__imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.modal-carrossel__seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.78);
+    color: var(--cor-branco);
+    border: 1.5px solid rgba(255, 255, 255, 0.38);
+    font-size: 1.6rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: background-color var(--transicao-padrao),
+                color var(--transicao-padrao),
+                border-color var(--transicao-padrao),
+                transform var(--transicao-padrao);
+}
+
+.modal-carrossel__seta--anterior {
+    left: 0.85rem;
+}
+
+.modal-carrossel__seta--proximo {
+    right: 0.85rem;
+}
+
+.modal-carrossel__seta:hover {
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    border-color: var(--cor-amarelo);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.modal-carrossel__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: 0.25rem;
+}
+
+.modal-carrossel__pontos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.modal-carrossel__ponto {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.22);
+    transition: width var(--transicao-padrao), background-color var(--transicao-padrao);
+}
+
+.modal-carrossel__ponto:hover {
+    background-color: rgba(0, 0, 0, 0.48);
+}
+
+.modal-carrossel__ponto--ativo {
+    width: 26px;
+    background-color: var(--cor-roxo);
+}
+
+.modal-carrossel__ponto--video {
+    border: 1.5px solid var(--cor-roxo);
+}
+
+.modal-carrossel__contador {
+    font-family: var(--fonte-titulos);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--cor-preto);
+    color: var(--cor-amarelo);
+    flex-shrink: 0;
+}
+
+/* Área específica para o(s) responsável(is) pelo projeto nos detalhes (somente texto) */
+.modal-projeto-responsavel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-branco);
+    border: 1.5px solid var(--cor-preto-suave);
+}
+
+.modal-projeto-responsavel__rotulo {
+    font-family: var(--fonte-titulos);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cor-roxo);
+}
+
+.modal-projeto-responsavel__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.modal-projeto-responsavel__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    border: 1px solid var(--cor-roxo-medio);
+}
+
+/* Área específica para participantes/colaboradores do projeto nos detalhes (somente texto) */
+.modal-projeto-participantes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-bege);
+    border: 1.5px solid var(--cor-preto-suave);
+}
+
+.modal-projeto-participantes__rotulo {
+    font-family: var(--fonte-titulos);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cor-roxo);
+}
+
+.modal-projeto-participantes__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.modal-projeto-participantes__tag {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background-color: var(--cor-branco);
+    color: var(--cor-preto);
+    border: 1.5px solid var(--cor-preto-suave);
+}
+
+.modal-projeto-participantes__nome {
+    font-weight: 700;
+}
+
+.modal-projeto-participantes__tag--oficial {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+    border-color: var(--cor-roxo);
+}
+
+.modal-projeto-participantes__papel {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--cor-amarelo);
+    color: var(--cor-preto);
+}
+
+.modal-projeto-participantes__tag--externo .modal-projeto-participantes__papel {
+    background-color: var(--cor-roxo-suave);
+    color: var(--cor-roxo);
+}
+
+/* Área específica para o link externo de acesso ao projeto */
+.modal-projeto-acesso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.1rem 1.35rem;
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-bege);
+    border: 1.5px solid var(--cor-roxo);
+}
+
+.modal-projeto-acesso--indisponivel {
+    background-color: var(--cor-bege-suave);
+    border-color: var(--cor-preto-suave);
+}
+
+.modal-projeto-acesso__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.modal-projeto-acesso__rotulo {
+    font-family: var(--fonte-titulos);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cor-roxo);
+}
+
+.modal-projeto-acesso__texto {
+    font-size: 0.9rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.45;
+}
+
+.modal-projeto-acesso__botao {
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   11. ANIMAÇÕES DE ENTRADA CONTROLADAS POR JAVASCRIPT
+   ========================================================================== */
+.revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar--visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respeita preferência de acessibilidade por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .revelar {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   12. CARDS DETALHADOS DE SERVIÇOS E EQUIPE (SUBPÁGINAS)
+   ========================================================================== */
+.card-servico--detalhado {
+    gap: 1.15rem;
+}
+
+.card-servico__bloco {
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-bege-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.card-servico__subtitulo {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cor-roxo);
+}
+
+.card-servico__beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--cor-preto);
+}
+
+.card-servico__beneficios li::before {
+    content: "✓ ";
+    color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+.card-servico__objetivo {
+    font-size: 0.9rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.55;
+}
+
+.card-servico__rodape {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.botao--whatsapp-card {
+    padding: 0.65rem 1.15rem;
+    font-size: 0.86rem;
+    background-color: #25D366;
+    color: #FFFFFF;
+    border-color: #075E54;
+    box-shadow: 0 6px 14px rgba(7, 94, 84, 0.22);
+}
+
+.botao--whatsapp-card:hover {
+    background-color: #128C7E;
+    color: #FFFFFF;
+    border-color: #075E54;
+}
+
+.botao--whatsapp-card:focus-visible {
+    outline: 2px solid #075E54;
+    outline-offset: 3px;
+}
+
+/* Cards de integrantes da equipe (seção Nossa Equipe) */
+.card-equipe {
+    flex: 0 1 320px;
+    width: 100%;
+    max-width: 340px;
+    background-color: var(--cor-branco);
+    border: 1.5px solid var(--cor-preto-suave);
+    border-radius: var(--raio-medio);
+    padding: 1.15rem 1.15rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.card-equipe:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-roxo);
+    box-shadow: var(--sombra-cartao);
+}
+
+/* Área superior em proporção retrato 4:5 para preservar nitidez e composição da equipe */
+.card-equipe__midia {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: calc(var(--raio-medio) - 4px);
+    overflow: hidden;
+    background-color: var(--cor-preto);
+    border: 2px solid var(--cor-bege);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-equipe__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    image-rendering: auto;
+}
+
+/* Enquadramento individual para cada retrato em Sobre Nós */
+.card-equipe__foto--beatriz {
+    object-position: 52% 56%;
+    transform: scale(1.22);
+    transform-origin: 52.5% 34%;
+}
+
+.card-equipe__foto--guilherme {
+    object-position: 50% 48%;
+}
+
+.card-equipe__foto--arthur {
+    object-position: 50% 46%;
+}
+
+/* Espaço reservado elegante quando o integrante ainda não possui fotografia */
+.card-equipe__placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--gradiente-preto-roxo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-equipe__iniciais {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background-color: var(--cor-roxo);
+    color: var(--cor-amarelo);
+    border: 3px solid var(--cor-amarelo);
+    font-family: var(--fonte-titulos);
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    letter-spacing: 0.04em;
+}
+
+.card-equipe__legenda-foto {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cor-bege);
+}
+
+.card-equipe__corpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+    padding-inline: 0.35rem;
+    flex: 1;
+}
+
+.card-equipe__cargo {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cor-roxo);
+}
+
+.card-equipe__nome {
+    font-size: 1.25rem;
+    color: var(--cor-preto);
+}
+
+.card-equipe__bio {
+    font-size: 0.92rem;
+    color: var(--cor-preto-texto-suave);
+    line-height: 1.65;
+}
+
+.card-equipe__redes {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.card-equipe__rede-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background-color: var(--cor-bege);
+    color: var(--cor-preto);
+    border: 1.5px solid var(--cor-preto-suave);
+    transition: background-color var(--transicao-padrao), color var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.card-equipe__rede-link:hover {
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+    border-color: var(--cor-roxo);
+}
+
+/* ==========================================================================
+   13. BOTÃO FLUTUANTE DO WHATSAPP (PRESENTE EM TODAS AS PÁGINAS)
+   ========================================================================== */
+@keyframes whatsappEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.88);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1500;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: #FFFFFF;
+    border: 3px solid #075E54;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(7, 94, 84, 0.36), 0 0 0 4px rgba(37, 211, 102, 0.28);
+    animation: whatsappEntrada 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform var(--transicao-padrao),
+                background-color var(--transicao-padrao),
+                color var(--transicao-padrao),
+                border-color var(--transicao-padrao),
+                box-shadow var(--transicao-padrao);
+}
+
+.whatsapp-flutuante svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+    fill: #FFFFFF;
+}
+
+.whatsapp-flutuante:hover {
+    transform: translateY(-4px) scale(1.06);
+    background-color: #128C7E;
+    color: #FFFFFF;
+    border-color: #075E54;
+    box-shadow: 0 16px 34px rgba(7, 94, 84, 0.45), 0 0 0 6px rgba(18, 140, 126, 0.34);
+}
+
+.whatsapp-flutuante:focus-visible {
+    outline: 3px solid #075E54;
+    outline-offset: 4px;
+}
+
+/* Blocos de portfólios da Empresa e Individuais da Equipe na página inicial */
+.portfolio-home__bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.portfolio-home__bloco--equipe {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.portfolio-home__cabecalho-sub {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+}
+
+.portfolio-home__subtitulo {
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    color: var(--cor-preto);
+    line-height: 1.25;
+}
+
+.portfolios-equipe-home__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.card-portfolio-membro {
+    background-color: var(--cor-branco);
+    border: 1.5px solid var(--cor-preto-suave);
+    border-radius: var(--raio-medio);
+    padding: 1.25rem 1.25rem 1.5rem;
+    box-shadow: var(--sombra-cartao);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    transition: transform var(--transicao-padrao), border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.card-portfolio-membro:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-roxo);
+    box-shadow: var(--sombra-destaque);
+}
+
+/* Moldura vertical 4:5 ampla para exibir os retratos originais em alta nitidez sem pixelização */
+.card-portfolio-membro__midia {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: calc(var(--raio-medio) - 4px);
+    overflow: hidden;
+    background-color: var(--cor-preto);
+    border: 2px solid var(--cor-bege);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-portfolio-membro__midia img {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-portfolio-membro__iniciais {
+    font-family: var(--fonte-titulos);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-amarelo);
+}
+
+.card-portfolio-membro__cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.28rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--cor-preto-suave);
+}
+
+.card-portfolio-membro__cargo {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cor-roxo);
+}
+
+.card-portfolio-membro__nome {
+    font-family: var(--fonte-titulos);
+    font-size: 1.28rem;
+    line-height: 1.2;
+    color: var(--cor-preto);
+}
+
+.card-portfolio-membro__contagem {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cor-preto-texto-suave);
+}
+
+.card-portfolio-membro__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+}
+
+.card-portfolio-membro__item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-bege-suave);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: background-color var(--transicao-padrao), border-color var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+.card-portfolio-membro__item:hover {
+    background-color: var(--cor-bege);
+    border-color: var(--cor-roxo);
+    transform: translateX(3px);
+}
+
+.card-portfolio-membro__thumb {
+    width: 76px;
+    height: 48px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--cor-preto);
+    display: grid;
+    place-items: center;
+}
+
+.card-portfolio-membro__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    image-rendering: auto;
+    display: block;
+}
+
+.card-portfolio-membro__thumb-badge {
+    font-family: var(--fonte-titulos);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--cor-amarelo);
+    text-transform: uppercase;
+}
+
+.card-portfolio-membro__item-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.card-portfolio-membro__item-categoria {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cor-roxo);
+}
+
+.card-portfolio-membro__item-titulo {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cor-preto);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-portfolio-membro__vazio {
+    font-size: 0.9rem;
+    color: var(--cor-preto-texto-suave);
+    padding: 0.75rem;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-bege-suave);
+}
+
+.card-portfolio-membro__rodape {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--cor-preto-suave);
+}
+
+.card-portfolio-membro__cta {
+    width: 100%;
+    justify-content: center;
+}
